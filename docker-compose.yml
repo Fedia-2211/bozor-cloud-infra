@@ -1,0 +1,60 @@
+
+name: bozor-dev
+
+x-db-env: &db-env
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: bozor
+  DB_USER: bozor
+  DB_PASSWORD: ${DB_PASSWORD:?set in .env}
+  JWT_SECRET: ${JWT_SECRET:?set in .env}
+
+services:
+  postgres:
+    image: public.ecr.aws/docker/library/postgres:16-alpine
+    environment:
+      POSTGRES_DB: bozor
+      POSTGRES_USER: bozor
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bozor", "-d", "bozor"]
+      interval: 5s
+      retries: 20
+
+  # one-off jobs: schema migrations + demo data
+  auth-migrate:
+    build: ./services/auth-api
+    command: ["python", "-m", "app.migrate"]
+    environment:
+      <<: *db-env
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on: { postgres: { condition: service_healthy } }
+  catalog-migrate:
+    build: ./services/catalog-api
+    command: ["sh", "-c", "python -m app.migrate && python -m app.seed"]
+    environment: *db-env
+    depends_on: { postgres: { condition: service_healthy } }
+
+  auth-api:
+    build: ./services/auth-api
+    environment: *db-env
+    depends_on: { auth-migrate: { condition: service_completed_successfully } }
+  catalog-api:
+    build: ./services/catalog-api
+    environment: *db-env
+    depends_on: { catalog-migrate: { condition: service_completed_successfully } }
+
+  web:
+    build: ./web
+
+  # stands in for the Ingress / ALB, so the app works on one port locally
+  gateway:
+    image: public.ecr.aws/docker/library/nginx:1.27-alpine
+    volumes: [./dev/gateway.conf:/etc/nginx/conf.d/default.conf:ro]
+    ports: ["8080:80"]
+    depends_on: [web, auth-api, catalog-api]
+
+volumes:
+  pgdata: {}

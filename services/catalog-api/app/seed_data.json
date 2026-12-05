@@ -1,0 +1,270 @@
+{
+ "categories": [
+  {
+   "slug": "electronics",
+   "name": "Electronics"
+  },
+  {
+   "slug": "home",
+   "name": "Home & Kitchen"
+  },
+  {
+   "slug": "clothing",
+   "name": "Clothing"
+  },
+  {
+   "slug": "food",
+   "name": "Food & Tea"
+  },
+  {
+   "slug": "books",
+   "name": "Books"
+  },
+  {
+   "slug": "sports",
+   "name": "Sports & Outdoors"
+  }
+ ],
+ "products": [
+  {
+   "sku": "EL-001",
+   "name": "Smartphone X12, 128 GB",
+   "description": "6.5-inch screen, 50 MP camera, dual SIM.",
+   "price_cents": 289900,
+   "category": "electronics",
+   "stock": 25
+  },
+  {
+   "sku": "EL-002",
+   "name": "Wireless earbuds",
+   "description": "Bluetooth 5.3, 24 hours with the case.",
+   "price_cents": 34900,
+   "category": "electronics",
+   "stock": 80
+  },
+  {
+   "sku": "EL-003",
+   "name": "Laptop 15\" i5, 16 GB RAM",
+   "description": "512 GB SSD, backlit keyboard.",
+   "price_cents": 749900,
+   "category": "electronics",
+   "stock": 8
+  },
+  {
+   "sku": "EL-004",
+   "name": "Power bank 20000 mAh",
+   "description": "Fast charging, USB-C in and out.",
+   "price_cents": 22900,
+   "category": "electronics",
+   "stock": 120
+  },
+  {
+   "sku": "EL-005",
+   "name": "Smart watch",
+   "description": "Heart rate, sleep tracking, 7-day battery.",
+   "price_cents": 59900,
+   "category": "electronics",
+   "stock": 30
+  },
+  {
+   "sku": "EL-006",
+   "name": "USB-C cable, 2 m",
+   "description": "Braided, 60 W.",
+   "price_cents": 3900,
+   "category": "electronics",
+   "stock": 300
+  },
+  {
+   "sku": "HO-001",
+   "name": "Electric kettle 1.7 L",
+   "description": "Stainless steel, auto shut-off.",
+   "price_cents": 24900,
+   "category": "home",
+   "stock": 40
+  },
+  {
+   "sku": "HO-002",
+   "name": "Non-stick frying pan 28 cm",
+   "description": "Works on gas, electric and induction.",
+   "price_cents": 18900,
+   "category": "home",
+   "stock": 35
+  },
+  {
+   "sku": "HO-003",
+   "name": "Tea set, 6 cups (piyola)",
+   "description": "Traditional cotton-flower pattern.",
+   "price_cents": 21900,
+   "category": "home",
+   "stock": 15
+  },
+  {
+   "sku": "HO-004",
+   "name": "Blender 600 W",
+   "description": "2 speeds, glass jug 1.5 L.",
+   "price_cents": 39900,
+   "category": "home",
+   "stock": 20
+  },
+  {
+   "sku": "HO-005",
+   "name": "Bed sheet set, cotton",
+   "description": "Double bed, 4 pieces.",
+   "price_cents": 27900,
+   "category": "home",
+   "stock": 25
+  },
+  {
+   "sku": "HO-006",
+   "name": "LED desk lamp",
+   "description": "3 colour modes, USB powered.",
+   "price_cents": 15900,
+   "category": "home",
+   "stock": 60
+  },
+  {
+   "sku": "CL-001",
+   "name": "Men's winter jacket",
+   "description": "Water-resistant, sizes M-XXL.",
+   "price_cents": 69900,
+   "category": "clothing",
+   "stock": 18
+  },
+  {
+   "sku": "CL-002",
+   "name": "Women's wool scarf",
+   "description": "Soft merino wool.",
+   "price_cents": 12900,
+   "category": "clothing",
+   "stock": 45
+  },
+  {
+   "sku": "CL-003",
+   "name": "Running shoes",
+   "description": "Light mesh, sizes 39-45.",
+   "price_cents": 44900,
+   "category": "clothing",
+   "stock": 30
+  },
+  {
+   "sku": "CL-004",
+   "name": "Embroidered skullcap (toqi)",
+   "description": "Handmade, traditional design.",
+   "price_cents": 9900,
+   "category": "clothing",
+   "stock": 50
+  },
+  {
+   "sku": "CL-005",
+   "name": "Cotton T-shirt, 3-pack",
+   "description": "Black, white, grey.",
+   "price_cents": 14900,
+   "category": "clothing",
+   "stock": 70
+  },
+  {
+   "sku": "FO-001",
+   "name": "Green tea, 500 g",
+   "description": "Loose leaf.",
+   "price_cents": 4900,
+   "category": "food",
+   "stock": 200
+  },
+  {
+   "sku": "FO-002",
+   "name": "Dried apricots, 1 kg",
+   "description": "Sun-dried, no sugar added.",
+   "price_cents": 6900,
+   "category": "food",
+   "stock": 150
+  },
+  {
+   "sku": "FO-003",
+   "name": "Mountain honey, 1 kg",
+   "description": "From the Pamir region.",
+   "price_cents": 11900,
+   "category": "food",
+   "stock": 40
+  },
+  {
+   "sku": "FO-004",
+   "name": "Walnuts, 1 kg",
+   "description": "Shelled.",
+   "price_cents": 9900,
+   "category": "food",
+   "stock": 90
+  },
+  {
+   "sku": "FO-005",
+   "name": "Raisins, 1 kg",
+   "description": "Golden, seedless.",
+   "price_cents": 5900,
+   "category": "food",
+   "stock": 0
+  },
+  {
+   "sku": "BO-001",
+   "name": "Learn Kubernetes in a Month",
+   "description": "A practical guide for beginners.",
+   "price_cents": 19900,
+   "category": "books",
+   "stock": 12
+  },
+  {
+   "sku": "BO-002",
+   "name": "The Phoenix Project",
+   "description": "A novel about IT, DevOps and helping business win.",
+   "price_cents": 17900,
+   "category": "books",
+   "stock": 10
+  },
+  {
+   "sku": "BO-003",
+   "name": "English Grammar in Use",
+   "description": "With answers.",
+   "price_cents": 15900,
+   "category": "books",
+   "stock": 25
+  },
+  {
+   "sku": "BO-004",
+   "name": "Rumi: Selected Poems",
+   "description": "Bilingual edition.",
+   "price_cents": 12900,
+   "category": "books",
+   "stock": 14
+  },
+  {
+   "sku": "SP-001",
+   "name": "Football, size 5",
+   "description": "Match quality.",
+   "price_cents": 13900,
+   "category": "sports",
+   "stock": 40
+  },
+  {
+   "sku": "SP-002",
+   "name": "Yoga mat 6 mm",
+   "description": "Non-slip, with strap.",
+   "price_cents": 11900,
+   "category": "sports",
+   "stock": 35
+  },
+  {
+   "sku": "SP-003",
+   "name": "Hiking backpack 40 L",
+   "description": "Rain cover included.",
+   "price_cents": 34900,
+   "category": "sports",
+   "stock": 15
+  },
+  {
+   "sku": "SP-004",
+   "name": "Dumbbell set 2 x 5 kg",
+   "description": "Rubber coated.",
+   "price_cents": 24900,
+   "category": "sports",
+   "stock": 3
+  }
+ ]
+}
