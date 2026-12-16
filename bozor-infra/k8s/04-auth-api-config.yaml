@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  DB_HOST: db-service
+  DB_PORT: "5432"
+  DB_NAME: bozor
+  DB_USER: bozor
+kind: ConfigMap
+metadata:
+  name: auth-api-config
+  namespace: bozor

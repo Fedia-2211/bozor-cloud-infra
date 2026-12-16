@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-api
+  namespace: bozor
+spec:
+  ports:
+    - port: 8000
+      name: catalog-api-port
+      protocol: TCP
+      targetPort: 8000
+  selector:
+    app: catalog-api
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-api
+  namespace: bozor
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog-api
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: catalog-api
+    spec:
+      containers:
+      - image: 805269529801.dkr.ecr.ap-southeast-2.amazonaws.com/bozor/catalog-api:ed14101
+        name: catalog-api
+        ports:
+        - containerPort: 8000
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+        envFrom:
+          - configMapRef:
+              name: auth-api-config
+        env:
+          - name: JWT_SECRET
+            valueFrom: { secretKeyRef: { name: db-credentials, key: JWT_SECRET } }
+          - name: DB_PASSWORD
+            valueFrom: { secretKeyRef: { name: db-credentials, key: DB_PASSWORD } }
+    
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m                 
+            memory: 256Mi
+        startupProbe:                 
+          httpGet:
+            path: /healthz
+            port: 8000
+          periodSeconds: 2
+          failureThreshold: 30        
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          timeoutSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8000
+          timeoutSeconds: 5
+          periodSeconds: 2
+    

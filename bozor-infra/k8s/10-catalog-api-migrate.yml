@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: catalog-api-migrate
+  namespace: bozor
+spec:
+  backoffLimit: 3                 
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: migrate
+        image: 805269529801.dkr.ecr.ap-southeast-2.amazonaws.com/bozor/catalog-api:ed14101
+        command: ["python", "-m", "app.migrate"]
+        envFrom:
+          - configMapRef:
+              name: auth-api-config
+        env:
+          - name: DB_PASSWORD
+            valueFrom: { secretKeyRef: { name: db-credentials, key: DB_PASSWORD } }
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false

@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: auth-api-migrate
+  namespace: bozor
+spec:
+  backoffLimit: 3                 
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: migrate
+        image: 805269529801.dkr.ecr.ap-southeast-2.amazonaws.com/bozor/auth-api:ed14101
+        command: ["python", "-m", "app.migrate"]
+        envFrom:
+          - configMapRef:
+              name: auth-api-config
+        env:
+          - name: ADMIN_EMAIL
+            valueFrom: { secretKeyRef: { name: admin-credentials, key: ADMIN_EMAIL } }
+          - name: ADMIN_PASSWORD
+            valueFrom: { secretKeyRef: { name: admin-credentials, key: ADMIN_PASSWORD } }
+          - name: DB_PASSWORD
+            valueFrom: { secretKeyRef: { name: db-credentials, key: DB_PASSWORD } }
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false

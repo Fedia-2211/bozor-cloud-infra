@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  DB_NAME: bozor
+  DB_USER: bozor
+kind: ConfigMap
+metadata:
+  name: db-config
+  namespace: bozor
